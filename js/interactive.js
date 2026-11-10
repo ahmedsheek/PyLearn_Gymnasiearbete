@@ -1,7 +1,7 @@
 "use strict";
 
 /* Uppgifternas instruktioner, startkod och förväntade utskrift */
-const tasks = [
+const printTasks = [
     {
         description:
             "Komplettera koden så att den skriver ut exakt: Hej, världen!",
@@ -15,6 +15,23 @@ const tasks = [
         expected: "Jag lär mig Python!"
     }
 ];
+
+/* Samma övningsmotor används för båda momenten. */
+const variableTasks = [
+    {
+        description: 'Spara texten Hej, världen! i variabeln meddelande. Skriv sedan ut variabeln med print(meddelande).',
+        starter: 'meddelande = ""\nprint(meddelande)',
+        expected: "Hej, världen!"
+    },
+    {
+        description: 'Variabeln poang börjar på 3. Ge den ett nytt värde, 7, före print(poang). Utskriften ska vara exakt 7.',
+        starter: 'poang = 3\n\nprint(poang)',
+        expected: "7"
+    }
+];
+
+const lesson = document.body.dataset.lesson || "print";
+const tasks = lesson === "variables" ? variableTasks : printTasks;
 
 /* Kopplingar till HTML */
 const taskSelect = document.querySelector("#task-select");
@@ -30,6 +47,7 @@ const stopButton = document.querySelector("#stop-button");
 const resetButton = document.querySelector("#reset-button");
 const retryButton = document.querySelector("#retry-button");
 const nextButton = document.querySelector("#next-button");
+const nextLesson = document.querySelector("#next-lesson");
 
 /* Uppgifternas tillstånd */
 let currentTask = 0;
@@ -61,7 +79,9 @@ function showTask() {
     taskDescription.textContent = tasks[currentTask].description;
     codeInput.value = drafts[currentTask];
     output.textContent = "Här visas din utskrift.";
-    showFeedback("");
+    showFeedback(completed[currentTask]
+        ? "Du har redan klarat den här uppgiften. Du kan prova igen."
+        : "", completed[currentTask] ? "success" : "");
 }
 
 function updateProgress() {
@@ -69,6 +89,7 @@ function updateProgress() {
 
     progress.textContent =
         `${count} av ${tasks.length} uppgifter avklarade`;
+    if (nextLesson) nextLesson.hidden = !completed.every(Boolean);
 }
 
 function loadingFailed() {
@@ -189,6 +210,8 @@ function startPython(
         const message = nextTask === -1
             ? "Rätt! Du har klarat båda uppgifterna."
             : "Rätt! Uppgiften är klar. Fortsätt när du är redo.";
+
+        showFeedback(message, "success");
     };
 }
 

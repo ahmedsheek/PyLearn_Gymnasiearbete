@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Öva på variabler – PyLearn</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/interactive.css">
+
+    <script src="js/site.js" defer></script>
+    <script src="js/interactive.js" defer></script>
+</head>
+
+<body data-lesson="variables">
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo-link" href="index.html">
+                <img src="assets/logo.png" alt="PyLearn – startsida">
+            </a>
+
+            <nav class="site-nav" aria-label="Huvudmeny">
+                <a class="nav-link" href="index.html">Startsida</a>
+                <a class="nav-link" href="text.html">Läs</a>
+                <a class="nav-link" href="interactive.html">
+                    Öva
+                </a>
+            </nav>
+
+            <details class="profile-menu">
+                <summary>Min profil</summary>
+
+                <div class="profile-panel">
+                    <p class="profile-heading">Din plats i PyLearn</p>
+                    <p data-participant-name>Du övar som gäst.</p>
+
+                    <form id="participant-form">
+                        <label for="participant-name">Visningsnamn</label>
+
+                        <input id="participant-name" name="displayName" type="text" maxlength="30" autocomplete="off"
+                            aria-describedby="participant-help" placeholder="Vad vill du kallas?">
+
+                        <p id="participant-help" class="profile-help">
+                            Valfritt. Sparas tillfälligt i den här fliken.
+                        </p>
+
+                        <button class="button" type="submit">
+                            Spara namn
+                        </button>
+                    </form>
+
+                    <p id="participant-message" role="status"></p>
+
+                    <button class="profile-reset" type="button" data-new-participant>
+                        Ny deltagare
+                    </button>
+                </div>
+            </details>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="interactive-lesson" aria-labelledby="lesson-title">
+            <a class="back-link" href="index.html">
+                ← Till startsidan
+            </a>
+
+            <nav class="learning-path" aria-label="Lärstig">
+                <p class="learning-path-label">Din väg genom Python</p>
+                <ol>
+                    <li><a href="interactive.html"><span class="step-number">1</span><span>Skriv ut text<small>Öppna moment</small></span></a></li>
+                    <li><a href="interactive-variables.html" aria-current="step"><span class="step-number">2</span><span>Variabler<small>Aktuellt moment</small></span></a></li>
+                    <li><span class="step-unavailable"><span class="step-number">3</span><span>Beräkningar<small>Kommer vecka 47</small></span></span></li>
+                </ol>
+            </nav>
+
+            <header class="lesson-heading">
+                <p class="lesson-label">Interaktivt lärande · Moment 2</p>
+
+                <h1 id="lesson-title">Spara värden i variabler</h1>
+
+                <p class="lesson-lead">
+                    Se hur det fungerar. Prova sedan själv.
+                </p>
+            </header>
+
+            <section class="concept-card" aria-labelledby="concept-title">
+                <div class="concept-copy">
+                    <p class="concept-label">Så fungerar det</p>
+
+                    <h2 id="concept-title">Ge ett värde ett namn.</h2>
+
+                    <p>
+                        En variabel är ett namn som kopplas till ett värde.
+                        Med <code>=</code> ger du variabeln ett värde.
+                        Använd sedan namnet i <code>print()</code> för att visa värdet.
+                    </p>
+                </div>
+
+                <div class="concept-demo">
+                    <div class="demo-code">
+                        <p class="demo-label">Pythonkod</p>
+
+                        <pre><code>meddelande = "Hej, världen!"
+print(meddelande)</code></pre>
+                    </div>
+
+                    <div class="demo-output">
+                        <p class="demo-label">Utskrift</p>
+                        <samp>Hej, världen!</samp>
+                    </div>
+                </div>
+
+                <p class="concept-note">
+                    <strong>Kom ihåg:</strong>
+                    Textvärden har citattecken. Variabelnamnet i <code>print(meddelande)</code> har inga citattecken.
+                </p>
+
+                <div class="concept-change">
+                    <p>En variabel kan få ett nytt värde. Här skrivs talet 5 ut:</p>
+
+                    <pre><code>poang = 3
+poang = 5
+print(poang)</code></pre>
+                </div>
+            </section>
+
+            <section class="exercise" aria-labelledby="exercise-title">
+                <div class="exercise-heading">
+                    <div>
+                        <p class="concept-label">Din tur</p>
+                        <h2 id="exercise-title">Prova själv</h2>
+                    </div>
+
+                    <p id="progress" role="status">
+                        0 av 2 uppgifter avklarade
+                    </p>
+                </div>
+
+                <label for="task-select">Välj uppgift</label>
+
+                <select id="task-select">
+                    <option value="0">1. Spara text i en variabel</option>
+                    <option value="1">2. Ge variabeln ett nytt värde</option>
+                </select>
+
+                <p id="task-description" tabindex="-1"></p>
+
+                <label for="code-input">Din Pythonkod</label>
+
+                <textarea id="code-input" rows="6" spellcheck="false" autocapitalize="off" autocomplete="off"
+                    aria-describedby="code-help"></textarea>
+
+                <p id="code-help" class="help-text">
+                    Skapa variabeln före print(). Använd samma variabelnamn på båda ställena.
+                    Text behöver citattecken, men tal skrivs utan citattecken.
+                </p>
+
+                <p id="python-status" role="status">
+                    Laddar Python…
+                </p>
+
+                <div class="exercise-buttons">
+                    <button id="run-button" class="button" type="button" disabled>
+                        Kör kod
+                    </button>
+
+                    <button id="stop-button" class="button button-secondary" type="button" disabled>
+                        Stoppa
+                    </button>
+
+                    <button id="reset-button" class="button button-secondary" type="button">
+                        Börja om
+                    </button>
+
+                    <button id="retry-button" class="button" type="button" hidden>
+                        Försök ladda igen
+                    </button>
+                </div>
+
+                <h3>Utskrift</h3>
+
+                <pre class="output-box"><samp id="output">Här visas din utskrift.</samp></pre>
+
+                <p id="feedback" role="status"></p>
+
+                <button id="next-button" class="button next-button" type="button" hidden>
+                    Gå vidare →
+                </button>
+            </section>
+
+            <noscript>
+                <p class="concept-note">
+                    Du behöver aktivera JavaScript för att köra övningarna.
+                </p>
+            </noscript>
+        </article>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="footer-brand" href="index.html">
+                PyLearn<span>.</span>
+            </a>
+
+            <p>Små steg. Nya kunskaper.</p>
+
+            <p class="footer-credit">
+                Gymnasiearbete · Ahmed, David &amp; Khalid
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>

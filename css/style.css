@@ -330,3 +330,71 @@ li>code {
         margin-left: 0;
     }
 }
+
+/* Lärstig: gemensamt utseende för text och interaktiva moment */
+.learning-path {
+    margin: 28px 0;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    background: var(--surface);
+}
+.learning-path-label {
+    margin: 0 0 14px;
+    font-weight: bold;
+}
+.learning-path ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+.learning-path li { min-width: 0; }
+.learning-path a,
+.learning-path .step-unavailable {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    height: 100%;
+    min-height: 76px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    text-decoration: none;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+}
+.learning-path a:hover { background: var(--light-green); }
+.learning-path [aria-current="step"] {
+    border: 2px solid var(--primary);
+    background: var(--light-green);
+    font-weight: bold;
+}
+.learning-path .step-number {
+    display: grid;
+    place-items: center;
+    flex: 0 0 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    font-weight: bold;
+}
+.learning-path small {
+    display: block;
+    margin-top: 3px;
+    color: var(--muted);
+    font-size: 0.75rem;
+    font-weight: normal;
+}
+.learning-path .step-unavailable { background: var(--background); }
+.learning-path .step-unavailable .step-number { background: var(--muted); }
+.lesson-navigation { margin: 24px 0 0; }
+@media (max-width: 680px) {
+    .learning-path { padding: 16px; }
+    .learning-path ol { grid-template-columns: 1fr; }
+}
+
