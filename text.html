@@ -1,176 +1,169 @@
 <!DOCTYPE html>
 <html lang="sv">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Skriv ut text – PyLearn</title>
 
-    <title>Skriv ut text – PyLearn</title>
-
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/text.css">
-
-    <script src="js/site.js" defer></script>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/text.css">
+<script src="js/site.js" defer></script>
 </head>
 
 <body>
-    <header class="site-header">
-        <div class="container header-content">
-            <a class="logo-link" href="index.html">
-                <img src="assets/logo.png" alt="PyLearn – startsida">
-            </a>
+<header class="site-header">
+<div class="container header-content">
+<a class="logo-link" href="index.html">
+<img src="assets/logo.png" alt="PyLearn – startsida">
+</a>
 
-            <nav class="site-nav" aria-label="Huvudmeny">
-                <a class="nav-link" href="index.html">Startsida</a>
-                <a class="nav-link" href="text.html" aria-current="page">
-                    Läs
-                </a>
-                <a class="nav-link" href="interactive.html">Öva</a>
-            </nav>
+<nav class="site-nav" aria-label="Huvudmeny">
+<a class="nav-link" href="index.html">Startsida</a>
+<a class="nav-link" href="text.html" aria-current="page">Läs</a>
+<a class="nav-link" href="interactive.html">Öva</a>
+</nav>
 
-            <details class="profile-menu">
-                <summary>Min profil</summary>
+<details class="profile-menu">
+<summary>Min profil</summary>
 
-                <div class="profile-panel">
-                    <p class="profile-heading">Din plats i PyLearn</p>
-                    <p data-participant-name>Du övar som gäst.</p>
+<div class="profile-panel">
+<p class="profile-heading">Din plats i PyLearn</p>
+<p data-participant-name>Du övar som gäst.</p>
 
-                    <form id="participant-form">
-                        <label for="participant-name">Visningsnamn</label>
+<form id="participant-form">
+<label for="participant-name">Visningsnamn</label>
+<input id="participant-name" name="displayName"
+type="text" maxlength="30" autocomplete="off"
+aria-describedby="participant-help"
+placeholder="Vad vill du kallas?">
 
-                        <input id="participant-name" name="displayName" type="text" maxlength="30" autocomplete="off"
-                            aria-describedby="participant-help" placeholder="Vad vill du kallas?">
+<p id="participant-help" class="profile-help">
+Valfritt. Sparas tillfälligt i den här fliken.
+</p>
 
-                        <p id="participant-help" class="profile-help">
-                            Valfritt. Sparas tillfälligt i den här fliken.
-                        </p>
+<button class="button" type="submit">Spara namn</button>
+</form>
 
-                        <button class="button" type="submit">
-                            Spara namn
-                        </button>
-                    </form>
+<p id="participant-message" role="status"></p>
 
-                    <p id="participant-message" role="status"></p>
+<button class="profile-reset" type="button" data-new-participant>
+Ny deltagare
+</button>
+</div>
+</details>
+</div>
+</header>
 
-                    <button class="profile-reset" type="button" data-new-participant>
-                        Ny deltagare
-                    </button>
-                </div>
-            </details>
-        </div>
-    </header>
+<main class="container">
+<article class="text-lesson" aria-labelledby="lesson-title">
+<a class="back-link" href="index.html">← Till startsidan</a>
 
-    <main class="container">
-        <article class="text-lesson" aria-labelledby="lesson-title">
-            <a class="back-link" href="index.html">
-                ← Till startsidan
-            </a>
+<nav class="learning-path" aria-label="Lärstig">
+<p class="learning-path-label">Din väg genom Python</p>
+<ol>
+<li>
+<a href="text.html" aria-current="step">
+<span class="step-number">1</span>
+<span>Skriv ut text<small>Aktuellt moment</small></span>
+</a>
+</li>
+<li>
+<a href="text-variables.html">
+<span class="step-number">2</span>
+<span>Variabler<small>Öppna moment</small></span>
+</a>
+</li>
+<li>
+<a href="text-calculations.html">
+<span class="step-number">3</span>
+<span>Beräkningar<small>Öppna moment</small></span>
+</a>
+</li>
+</ol>
+</nav>
 
-            <nav class="learning-path" aria-label="Lärstig">
-                <p class="learning-path-label">Din väg genom Python</p>
-                <ol>
-                    <li><a href="text.html" aria-current="step"><span class="step-number">1</span><span>Skriv ut text<small>Aktuellt moment</small></span></a></li>
-                    <li><span class="step-unavailable"><span class="step-number">2</span><span>Variabler<small>Under utveckling</small></span></span></li>
-                    <li><span class="step-unavailable"><span class="step-number">3</span><span>Beräkningar<small>Kommer vecka 47</small></span></span></li>
-                </ol>
-            </nav>
+<header class="lesson-heading">
+<p class="lesson-label">Textbaserat lärande · Moment 1</p>
+<h1 id="lesson-title">Skriv ut text med Python</h1>
+<p class="lesson-introduction">
+I den här lektionen lär du dig att använda
+<code>print()</code> för att visa text på skärmen.
+</p>
+</header>
 
-            <header class="lesson-heading">
-                <p class="lesson-label">Textbaserat lärande · Moment 1</p>
+<section class="lesson-section" aria-labelledby="print-title">
+<h2 id="print-title">Vad gör print()?</h2>
+<p>
+Funktionen <code>print()</code> skriver ut ett värde.
+När du vill skriva ut text placerar du texten
+inom citattecken, mellan parenteserna.
+</p>
 
-                <h1 id="lesson-title">Skriv ut text med Python</h1>
+<div class="lesson-example">
+<p class="example-label">Pythonkod</p>
+<pre><code>print("Hej, världen!")</code></pre>
 
-                <p class="lesson-introduction">
-                    I den här lektionen lär du dig att använda
-                    <code>print()</code> för att visa text på skärmen.
-                </p>
-            </header>
+<div class="example-output">
+<p class="example-label">Utskrift</p>
+<samp>Hej, världen!</samp>
+</div>
+</div>
 
-            <section class="lesson-section" aria-labelledby="print-title">
-                <h2 id="print-title">Vad gör print()?</h2>
+<p>
+Citattecknen talar om för Python att innehållet är
+text. De visas inte i utskriften.
+</p>
+</section>
 
-                <p>
-                    Funktionen <code>print()</code> skriver ut ett värde.
-                    När du vill skriva ut text placerar du texten
-                    inom citattecken, mellan parenteserna.
-                </p>
+<section class="lesson-section" aria-labelledby="change-title">
+<h2 id="change-title">Ändra texten</h2>
+<p>
+Du bestämmer vad som ska skrivas ut genom att
+ändra texten mellan citattecknen.
+</p>
 
-                <div class="lesson-example">
-                    <p class="example-label">Pythonkod</p>
+<div class="lesson-example">
+<p class="example-label">Pythonkod</p>
+<pre><code>print("Jag lär mig Python!")</code></pre>
 
-                    <pre><code>print("Hej, världen!")</code></pre>
+<div class="example-output">
+<p class="example-label">Utskrift</p>
+<samp>Jag lär mig Python!</samp>
+</div>
+</div>
 
-                    <div class="example-output">
-                        <p class="example-label">Utskrift</p>
-                        <samp>Hej, världen!</samp>
-                    </div>
-                </div>
+<p>
+Funktionen är fortfarande <code>print()</code>.
+Det är bara texten som har ändrats.
+</p>
+</section>
 
-                <p>
-                    Citattecknen talar om för Python att innehållet är
-                    text. De visas inte i utskriften.
-                </p>
-            </section>
+<aside class="lesson-reminder" aria-labelledby="remember-title">
+<h2 id="remember-title">Kom ihåg</h2>
+<ul>
+<li>Skriv <code>print</code> med små bokstäver.</li>
+<li>Placera texten mellan parenteserna.</li>
+<li>Använd citattecken runt texten.</li>
+<li>Avsluta med ett citattecken och en högerparentes.</li>
+</ul>
+</aside>
 
-            <section class="lesson-section" aria-labelledby="change-title">
-                <h2 id="change-title">Ändra texten</h2>
+<div class="lesson-actions">
+<a class="button" href="text-variables.html">
+Fortsätt till moment 2: Variabler →
+</a>
+</div>
+</article>
+</main>
 
-                <p>
-                    Du bestämmer vad som ska skrivas ut genom att
-                    ändra texten mellan citattecknen.
-                </p>
-
-                <div class="lesson-example">
-                    <p class="example-label">Pythonkod</p>
-
-                    <pre><code>print("Jag lär mig Python!")</code></pre>
-
-                    <div class="example-output">
-                        <p class="example-label">Utskrift</p>
-                        <samp>Jag lär mig Python!</samp>
-                    </div>
-                </div>
-
-                <p>
-                    Funktionen är fortfarande <code>print()</code>.
-                    Det är bara texten som har ändrats.
-                </p>
-            </section>
-
-            <aside class="lesson-reminder" aria-labelledby="remember-title">
-                <h2 id="remember-title">Kom ihåg</h2>
-
-                <ul>
-                    <li>Skriv <code>print</code> med små bokstäver.</li>
-                    <li>Placera texten mellan parenteserna.</li>
-                    <li>Använd citattecken runt texten.</li>
-                    <li>
-                        Avsluta med ett citattecken och en högerparentes.
-                    </li>
-                </ul>
-            </aside>
-
-            <div class="lesson-actions">
-                <a class="button" href="index.html">
-                    Tillbaka till startsidan
-                </a>
-            </div>
-        </article>
-    </main>
-
-    <footer class="site-footer">
-        <div class="container footer-content">
-            <a class="footer-brand" href="index.html">
-                PyLearn<span>.</span>
-            </a>
-
-            <p>Små steg. Nya kunskaper.</p>
-
-            <p class="footer-credit">
-                Gymnasiearbete · Ahmed, David &amp; Khalid
-            </p>
-        </div>
-    </footer>
+<footer class="site-footer">
+<div class="container footer-content">
+<a class="footer-brand" href="index.html">PyLearn<span>.</span></a>
+<p>Små steg. Nya kunskaper.</p>
+<p class="footer-credit">
+Gymnasiearbete · Ahmed, David &amp; Khalid
+</p>
+</div>
+</footer>
 </body>
-
 </html>

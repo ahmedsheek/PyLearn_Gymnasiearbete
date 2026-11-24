@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Variabler – PyLearn</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/text.css">
+<script src="js/site.js" defer></script>
+</head>
+
+<body>
+<header class="site-header">
+<div class="container header-content">
+<a class="logo-link" href="index.html">
+<img src="assets/logo.png" alt="PyLearn – startsida">
+</a>
+
+<nav class="site-nav" aria-label="Huvudmeny">
+<a class="nav-link" href="index.html">Startsida</a>
+<a class="nav-link" href="text.html">Läs</a>
+<a class="nav-link" href="interactive.html">Öva</a>
+</nav>
+
+<details class="profile-menu">
+<summary>Min profil</summary>
+
+<div class="profile-panel">
+<p class="profile-heading">Din plats i PyLearn</p>
+<p data-participant-name>Du övar som gäst.</p>
+
+<form id="participant-form">
+<label for="participant-name">Visningsnamn</label>
+<input id="participant-name" name="displayName"
+type="text" maxlength="30" autocomplete="off"
+aria-describedby="participant-help"
+placeholder="Vad vill du kallas?">
+
+<p id="participant-help" class="profile-help">
+Valfritt. Sparas tillfälligt i den här fliken.
+</p>
+
+<button class="button" type="submit">Spara namn</button>
+</form>
+
+<p id="participant-message" role="status"></p>
+
+<button class="profile-reset" type="button" data-new-participant>
+Ny deltagare
+</button>
+</div>
+</details>
+</div>
+</header>
+
+<main class="container">
+<article class="text-lesson" aria-labelledby="lesson-title">
+<a class="back-link" href="index.html">← Till startsidan</a>
+
+<nav class="learning-path" aria-label="Lärstig">
+<p class="learning-path-label">Din väg genom Python</p>
+<ol>
+<li>
+<a href="text.html">
+<span class="step-number">1</span>
+<span>Skriv ut text<small>Öppna moment</small></span>
+</a>
+</li>
+<li>
+<a href="text-variables.html" aria-current="step">
+<span class="step-number">2</span>
+<span>Variabler<small>Aktuellt moment</small></span>
+</a>
+</li>
+<li>
+<a href="text-calculations.html">
+<span class="step-number">3</span>
+<span>Beräkningar<small>Öppna moment</small></span>
+</a>
+</li>
+</ol>
+</nav>
+
+<header class="lesson-heading">
+<p class="lesson-label">Textbaserat lärande · Moment 2</p>
+<h1 id="lesson-title">Spara värden i variabler</h1>
+<p class="lesson-introduction">
+Lär dig att ge ett värde ett namn, skriva ut värdet
+och ändra det senare i koden.
+</p>
+</header>
+
+<section class="lesson-section" aria-labelledby="variable-title">
+<h2 id="variable-title">Ge ett värde ett namn</h2>
+<p>
+En variabel är ett namn som kopplas till ett värde.
+Med <code>=</code> ger du variabeln ett värde.
+Det kallas tilldelning.
+</p>
+
+<div class="lesson-example">
+<p class="example-label">Pythonkod</p>
+<pre><code>meddelande = "Hej, världen!"
+print(meddelande)</code></pre>
+
+<div class="example-output">
+<p class="example-label">Utskrift</p>
+<samp>Hej, världen!</samp>
+</div>
+</div>
+
+<p>
+Första raden kopplar namnet <code>meddelande</code>
+till texten <code>"Hej, världen!"</code>.
+På nästa rad skriver <code>print(meddelande)</code>
+ut värdet som namnet står för.
+</p>
+
+<p>
+Textvärdet har citattecken. Variabelnamnet i
+<code>print(meddelande)</code> har inga citattecken.
+Om du skriver <code>print("meddelande")</code>
+skrivs i stället själva ordet meddelande ut.
+</p>
+</section>
+
+<section class="lesson-section" aria-labelledby="change-title">
+<h2 id="change-title">Ge variabeln ett nytt värde</h2>
+<p>
+En variabel kan också innehålla ett tal.
+Tal skrivs utan citattecken. Du kan ändra värdet genom
+att använda samma variabelnamn och <code>=</code> igen.
+</p>
+
+<div class="lesson-example">
+<p class="example-label">Pythonkod</p>
+<pre><code>poang = 3
+poang = 5
+print(poang)</code></pre>
+
+<div class="example-output">
+<p class="example-label">Utskrift</p>
+<samp>5</samp>
+</div>
+</div>
+
+<p>
+Raderna körs uppifrån och ner. Först får
+<code>poang</code> värdet <code>3</code>.
+Sedan får samma variabel värdet <code>5</code>.
+Därför skriver den sista raden ut 5.
+</p>
+</section>
+
+<aside class="lesson-reminder" aria-labelledby="remember-title">
+<h2 id="remember-title">Kom ihåg</h2>
+<ul>
+<li>Använd <code>=</code> för att ge en variabel ett värde.</li>
+<li>Ge variabeln ett värde innan du använder den i <code>print()</code>.</li>
+<li>Skriv samma variabelnamn på båda ställena.</li>
+<li>Textvärden har citattecken. Tal och variabelnamn skrivs utan citattecken i exemplen ovan.</li>
+<li>En ny tilldelning ändrar vilket värde variabelnamnet står för.</li>
+</ul>
+</aside>
+
+<div class="lesson-actions">
+<p>
+<a class="button" href="text-calculations.html">
+Fortsätt till moment 3: Beräkningar →
+</a>
+</p>
+<a class="button" href="text.html">
+← Till moment 1: Skriv ut text
+</a>
+</div>
+</article>
+</main>
+
+<footer class="site-footer">
+<div class="container footer-content">
+<a class="footer-brand" href="index.html">PyLearn<span>.</span></a>
+<p>Små steg. Nya kunskaper.</p>
+<p class="footer-credit">
+Gymnasiearbete · Ahmed, David &amp; Khalid
+</p>
+</div>
+</footer>
+</body>
+</html>

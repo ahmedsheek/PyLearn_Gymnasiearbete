@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kunskapstest – PyLearn</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/test.css">
+<script src="js/site.js" defer></script>
+<script src="js/test.js" defer></script>
+</head>
+
+<body>
+<header class="site-header">
+<div class="container header-content">
+<a class="logo-link" href="index.html">
+<img src="assets/logo.png" alt="PyLearn – startsida">
+</a>
+<nav class="site-nav" aria-label="Huvudmeny">
+<a class="nav-link" href="index.html">Startsida</a>
+<a class="nav-link" href="text.html">Läs</a>
+<a class="nav-link" href="interactive.html">Öva</a>
+</nav>
+<details class="profile-menu">
+<summary>Min profil</summary>
+<div class="profile-panel">
+<p class="profile-heading">Din plats i PyLearn</p>
+<p data-participant-name>Du övar som gäst.</p>
+<form id="participant-form">
+<label for="participant-name">Visningsnamn</label>
+<input id="participant-name" name="displayName" type="text"
+maxlength="30" autocomplete="off"
+aria-describedby="participant-help" placeholder="Vad vill du kallas?">
+<p id="participant-help" class="profile-help">
+Valfritt. Sparas tillfälligt i den här fliken.
+</p>
+<button class="button" type="submit">Spara namn</button>
+</form>
+<p id="participant-message" role="status"></p>
+<button class="profile-reset" type="button" data-new-participant>
+Ny deltagare
+</button>
+</div>
+</details>
+</div>
+</header>
+
+<main class="container">
+<section class="knowledge-test" aria-labelledby="test-title">
+<h1 id="test-title">Kunskapstest</h1>
+
+<p>
+Sex frågor om utskrift, variabler och beräkningar.
+Välj ett svar per fråga. Välj Vet inte om du är osäker.
+</p>
+
+<p class="test-info">
+Rätt svar ger 1 poäng. Fel svar och Vet inte ger 0 poäng.
+Använd inte kodkörning eller andra hjälpmedel när du svarar.
+</p>
+
+<form id="knowledge-form" hidden>
+<div id="questions"></div>
+<p id="test-error" role="alert"></p>
+
+<button id="submit-test" class="button" type="submit">
+Lämna in svar
+</button>
+</form>
+
+<p id="test-result" role="status" tabindex="-1" hidden></p>
+
+<p class="test-info">
+Resultatet visas bara på den här sidan. Det sparas inte ännu.
+</p>
+
+<p><a class="nav-link" href="index.html">Till startsidan</a></p>
+
+<noscript>
+<p>Aktivera JavaScript för att visa och besvara frågorna.</p>
+</noscript>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container footer-content">
+<a class="footer-brand" href="index.html">PyLearn<span>.</span></a>
+<p>Små steg. Nya kunskaper.</p>
+<p class="footer-credit">
+Gymnasiearbete · Ahmed, David &amp; Khalid
+</p>
+</div>
+</footer>
+</body>
+</html>
