@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="sv">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Deltagare – PyLearn</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/participants.css">
+
+    <script src="js/participant-store.js" defer></script>
+    <script src="js/participants.js" defer></script>
+</head>
+
+<body>
+    <header class="site-header">
+        <div class="container header-content">
+            <a class="logo-link" href="index.html">
+                <img src="assets/logo.png" alt="PyLearn – startsida">
+            </a>
+
+            <nav class="site-nav" aria-label="Huvudmeny">
+                <a class="nav-link" href="index.html">Startsida</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="participants" aria-labelledby="page-title">
+            <h1 id="page-title">Testa deltagarhanteringen</h1>
+
+            <p>
+                Skapa demonstrationsförsök för att kontrollera
+                deltagar-ID och lokal lagring.
+                Alla försök här märks som demo.
+                Använd sidan för provkörning, inte riktig datainsamling.
+            </p>
+
+            <p>
+                Försöken sparas i den här webbläsaren på denna webbplats.
+                Rensad webbplatsdata tar bort dem.
+                Test- och enkätsvar är ännu inte inkopplade.
+            </p>
+
+            <form id="participant-start" class="participant-card">
+                <label for="study-method">
+                    Metod för demonstrationsförsöket
+                </label>
+
+                <select id="study-method" required>
+                    <option value="">Välj metod</option>
+                    <option value="text">Textbaserat lärande</option>
+                    <option value="interactive">Interaktivt lärande</option>
+                </select>
+
+                <button class="button" type="submit">
+                    Skapa demonstrationsförsök
+                </button>
+            </form>
+
+            <p id="storage-message" role="status"></p>
+
+            <section class="participant-card" aria-labelledby="current-title">
+                <h2 id="current-title">Aktuellt försök</h2>
+
+                <dl>
+                    <dt>Deltagar-ID</dt>
+                    <dd id="current-id">—</dd>
+
+                    <dt>Metod</dt>
+                    <dd id="current-method">—</dd>
+                </dl>
+            </section>
+
+            <h2>Sparade demonstrationsförsök</h2>
+
+            <p id="participant-count"></p>
+            <ul id="participant-list"></ul>
+
+            <noscript>
+                <p>
+                    Aktivera JavaScript för att testa deltagarhanteringen.
+                </p>
+            </noscript>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-content">
+            <a class="footer-brand" href="index.html">
+                PyLearn<span>.</span>
+            </a>
+
+            <p>Små steg. Nya kunskaper.</p>
+
+            <p class="footer-credit">
+                Gymnasiearbete · Ahmed, David &amp; Khalid
+            </p>
+        </div>
+    </footer>
+</body>
+
+</html>
