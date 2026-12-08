@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enkät – PyLearn</title>
+
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/survey.css">
+
+<script src="js/survey.js" defer></script>
+</head>
+
+<body>
+<header class="site-header">
+<div class="container header-content">
+<a class="logo-link" href="index.html">
+<img src="assets/logo.png" alt="PyLearn – startsida">
+</a>
+
+<nav class="site-nav" aria-label="Huvudmeny">
+<a class="nav-link" href="index.html">Startsida</a>
+<a class="nav-link" href="text.html">Läs</a>
+<a class="nav-link" href="interactive.html">Öva</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<section class="survey" aria-labelledby="survey-title">
+<p class="survey-label">Dina upplevelser</p>
+<h1 id="survey-title">Enkät</h1>
+<p id="survey-intro"></p>
+
+<p>
+Det finns inga rätt eller fel svar.
+Välj det som stämmer bäst för dig.
+Du kan välja Vill inte svara på varje påstående.
+</p>
+
+<form id="survey-form" hidden>
+<div id="survey-questions"></div>
+
+<fieldset id="open-questions" hidden disabled>
+<legend>Berätta gärna mer – valfritt</legend>
+
+<label for="helpful">
+Vad hjälpte dig mest att förstå?
+</label>
+<textarea
+id="helpful"
+name="helpful"
+rows="3"
+maxlength="1000"
+></textarea>
+
+<label for="difficult">
+Vad var svårt eller otydligt?
+</label>
+<textarea
+id="difficult"
+name="difficult"
+rows="3"
+maxlength="1000"
+></textarea>
+
+<p class="survey-help">
+Högst 1 000 tecken per svar.
+Undvik namn och andra personuppgifter.
+</p>
+</fieldset>
+
+<p id="survey-error" role="alert"></p>
+
+<button id="survey-submit" class="button" type="submit">
+Bekräfta svar
+</button>
+</form>
+
+<p
+id="survey-result"
+role="status"
+tabindex="-1"
+hidden
+></p>
+
+<p class="survey-help">
+Svar sparas inte i den här versionen och försvinner
+om du lämnar sidan.
+</p>
+
+<noscript>
+<p>Aktivera JavaScript för att besvara enkäten.</p>
+</noscript>
+</section>
+</main>
+
+<footer class="site-footer">
+<div class="container footer-content">
+<a class="footer-brand" href="index.html">
+PyLearn<span>.</span>
+</a>
+<p>Små steg. Nya kunskaper.</p>
+<p class="footer-credit">
+Gymnasiearbete · Ahmed, David &amp; Khalid
+</p>
+</div>
+</footer>
+</body>
+</html>
